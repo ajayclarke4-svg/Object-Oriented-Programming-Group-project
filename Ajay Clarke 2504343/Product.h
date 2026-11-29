@@ -1,138 +1,116 @@
 #ifndef PRODUCT_H
 #define PRODUCT_H
 
+#include <iostream>
 #include <string>
-#include <vector>
-#include "Storable.h"
-#include "FileManager.h"
+#include "../Leah Kusah/Exceptions.h"
 using namespace std;
 
-// Abstract superclass for all items sold in the stadium shop
-class Product : public Storable {
+//  Product — Abstract base class for shop items
+//  Merchandise and FoodItem will inherit from it.
+//  GCT (General Consumption Tax) = 15%
+class Product {
 protected:
     int productId;
     string name;
     double price;
     int stock;
+    static const double GCT_RATE; 
 public:
-    static const double GCT_RATE = 0.15; //General Consumption Tax
-    //Default Constructor
-    Product(){
-        productId = 0;
-        name = "Unknown";
-        price = 0.0;
-        stock = 0;
-    };
-    //Primary Constructor 
-    Product(int id, const string& productName, double productPrice, int initialStock){
+    // Default constructor
+    Product() {
+        this->productId = 0;
+        this->name = "?";
+        this->price = 0.0;
+        this->stock = 0;
+    }
+    // Parameterised constructor
+    Product(int id, string productName, double productPrice, int productStock) {
+        if (productName.empty()) {
+            throw InvalidDataException("Product name cannot be empty.");
+        }
+        if (productPrice < 0.0) {
+            throw NegativeValueException("Product price cannot be negative.");
+        }
+        if (productStock < 0) {
+            throw NegativeValueException("Product stock cannot be negative.");
+        }
         this->productId = id;
         this->name = productName;
         this->price = productPrice;
-        this->stock = initialStock;
-    };
-    //Destructor
-    virtual ~Product(){}
+        this->stock = productStock;
+    }
 
-    // Accessors
-    int getProductId(){
+    virtual ~Product() {}
+
+    // ---- Getters ----
+    int getProductId() {
         return productId;
-    };
-    string getName(){
+    }
+    string getName() {
         return name;
-    };
-    double getPrice(){
+    }
+    double getPrice() {
         return price;
-    };
-    int getStock(){
+    }
+    int getStock() {
         return stock;
-    };
+    }
 
-    // Mutators with validation
-    void setProductId(int id){
-        if (id <= 0) {
-            throw InvalidDataException("Product ID cannot be negativem or zero.");
-        }
-        this->productId = id;
-    };
-    void setName(string Name){
-        if (Name.empty()) {
+    // ---- Setters ----
+    void setName(string newName) {
+        if (newName.empty()) {
             throw InvalidDataException("Product name cannot be empty.");
         }
-        this->name = Name;
-    };
-    void setPrice(double Price){
-        if (Price <= 0) {
-            throw InvalidDataException("Product price cannot be negative or free.");
+        this->name = newName;
+    }
+    void setPrice(double newPrice) {
+        if (newPrice < 0.0) {
+            throw NegativeValueException("Price cannot be negative.");
         }
-        this->price = Price;
-    };
-    void setStock(int Stock){
-        if (Stock < 0) {
-            throw InvalidDataException("Product stock cannot be negative.");
+        this->price = newPrice;
+    }
+    void setStock(int newStock) {
+        if (newStock < 0) {
+            throw NegativeValueException("Stock cannot be negative.");
         }
-        this->stock = Stock;
-    };
+        this->stock = newStock;
+    }
 
-    void addStock(int quantity){
-        if (quantity <= 0) {
-            throw InvalidDataException("Quantity to add must be positive number.");
-        }
-        this->stock += quantity;
-    };
-    void reduceStock(int quantity){
-        if (quantity <= 0) {
-            throw InvalidDataException("Quantity to reduce must be positive.");
-        }
-        if (quantity > this->stock) {
-            throw InvalidDataException("Not enough stock to reduce.");
-        }
-        else{
-            this->stock -= quantity;
-        }
-    };
+    // ---- GCT calculations ----
+    double calculateTax() {
+        return price * GCT_RATE;
+    }
+    double calculateTotal() {
+        return price + calculateTax();
+    }
 
-    // Tax calculation
-    virtual double calculateTax(int quantity = 1){
-         return (price * quantity) * GCT_RATE;
-    };
-    virtual double calculateTotal(int quantity = 1){
-        double subtotal = price * quantity;
-        return subtotal + calculateTax(quantity);
-    };
+    // ---- Stock operations ----
+    void reduceStock(int qty) {
+        if (qty <= 0) {
+            throw InvalidDataException("Quantity must be greater than zero.");
+        }
+        if (qty > stock) {
+            throw InsufficientStockException("Not enough stock for '" + name + "'.");
+        }
+        this->stock -= qty;
+    }
+    void addStock(int qty) {
+        if (qty <= 0) {
+            throw InvalidDataException("Restock quantity must be greater than zero.");
+        }
+        this->stock += qty;
+    }
 
-    virtual string getProductType() const {
-        return "Product";
-    };
-
-    // Pure virtual methods
+    // ---- Pure virtual methods ----
+    // Every product type must implement these
     virtual void describe() = 0;
-
-    // Write to file 
-    string Product::toRecord() const {
-        vector<string> fields;
-
-        fields.push_back(getProductType());
-        fields.push_back(FileManager::toText(productId));
-        fields.push_back(name);
-        fields.push_back(FileManager::toText(price));
-        fields.push_back(FileManager::toText(stock));
-
-        return FileManager::joinFields(fields);
-    }
-
-    // Read to file
-    void Product::fromRecord(const string& record) {
-        vector<string> fields = FileManager::splitFields(record);
-
-        if (fields.size() < 5) {
-            throw InvalidDataException("Product record requires at least 5 fields: " + record);
-        }
-
-        setProductId(FileManager::toInt(fields[1]));
-        setName(fields[2]);
-        setPrice(FileManager::toDouble(fields[3]));
-        setStock(FileManager::toInt(fields[4]));
-    }
+    virtual string getProductType() = 0;
+    virtual string toRecord() = 0;
+    virtual void fromRecord(string record) = 0;
 };
 
-#endif // PRODUCT_H
+// Static constant definition
+const double Product::GCT_RATE = 0.15;
+
+#endif

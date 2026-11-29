@@ -1,91 +1,96 @@
 #ifndef FOODITEM_H
 #define FOODITEM_H
 
-#include "Product.h"
-#include "Storable.h"
-#include "Exceptions.h"
+#include <iostream>
 #include <string>
+#include <sstream>
+#include "Product.h"
 using namespace std;
 
+// ============================================================
+//  FoodItem — inherits Product
+//  Represents food or beverages sold in the stadium shop.
+// ============================================================
 class FoodItem : public Product {
 private:
-    bool isBeverage;
-    string portionSize;
+    bool isBeverage;    // true = drink, false = food
+    string portionSize; // e.g. "Small", "Medium", "Large"
+
 public:
-    //Default Constructor
-    FoodItem(){
-        isBeverage = false;
-        portionSize = "Regular";
-    };
-    //Primary Constructor
-    FoodItem(int id, string name, double price, int stock, bool beverage, string portion = "Regular"):Product(id, name, price, stock){
-        isBeverage = beverage;
-        portionSize = portion;
-    };
-    //Copy Constructor
-    FoodItem(const FoodItem& other):Product(other){
-        isBeverage = other.isBeverage;
-        portionSize = other.portionSize;
-    };
+    // Default constructor
+    FoodItem() : Product() {
+        this->isBeverage = false;
+        this->portionSize = "?";
+    }
 
-    // Accessors
-    bool getIsBeverage(){
-        return isBeverage;
-    };
-    string getPortionSize(){
-        return portionSize;
-    };
-
-    // Mutators with validation
-    void setIsBeverage(bool beverage){
-        this->isBeverage = beverage;
-    };
-    void setPortionSize(string portion){
+    // Parameterised constructor
+    FoodItem(int id, string productName, double productPrice, int productStock,
+             bool beverage, string portion)
+        : Product(id, productName, productPrice, productStock) {
         if (portion.empty()) {
-            throw InvalidDataException("Food item portion size cannot be empty.");
+            throw InvalidDataException("Portion size cannot be empty.");
         }
+        this->isBeverage = beverage;
         this->portionSize = portion;
-    };
-    
-    // Polymorphic methods
-    virtual void describe() override{
-        cout << "[Food/Drink] ID: " << productId
-              << " | Name: " << name
-              << " | Type: " << (isBeverage ? "Beverage" : "Food")
-              << " | Portion: " << portionSize
-              << " | Price: $" << std::fixed << std::setprecision(2) << price
-              << " (excl. 15% GCT: $" << calculateTax() << ")"
-              << " | Stock: " << stock << std::endl;
-    };
+    }
 
-    // Storable interface methods
-    virtual string toRecord() override{
-        vector<string> fields;
-        fields.push_back("FoodItem");
-        fields.push_back(FileManager::toText(productId));
-        fields.push_back(name);
-        fields.push_back(FileManager::toText(price));
-        fields.push_back(FileManager::toText(stock));
-        fields.push_back(isBeverage ? "1" : "0");
-        fields.push_back(portionSize);
-        return FileManager::joinFields(fields);
-    };
+    // ---- Getters ----
+    bool getIsBeverage() {
+        return isBeverage;
+    }
+    string getPortionSize() {
+        return portionSize;
+    }
 
-    virtual void fromRecord() override{
-        string record;
-        vector<string> fields = FileManager::splitFields(record);
-        
-        if (fields.size() < 7) {
-        throw InvalidDataException("FoodItem record requires 7 fields: " + record);
+    // ---- Setters ----
+    void setIsBeverage(bool newValue) {
+        this->isBeverage = newValue;
+    }
+    void setPortionSize(string newPortion) {
+        if (newPortion.empty()) {
+            throw InvalidDataException("Portion size cannot be empty.");
         }
+        this->portionSize = newPortion;
+    }
 
-        setProductId(FileManager::toInt(fields[1]));
-        setName(fields[2]);
-        setPrice(FileManager::toDouble(fields[3]));
-        setStock(FileManager::toInt(fields[4]));
-        setIsBeverage(fields[5] == "1" || fields[5] == "true");
-        setPortionSize(fields[6]);
-    };
+    // ---- Override pure virtual methods ----
+    void describe() {
+        cout << "=== Food Item ===" << endl;
+        cout << "ID          : " << productId << endl;
+        cout << "Name        : " << name << endl;
+        cout << "Category    : " << (isBeverage ? "Beverage" : "Food") << endl;
+        cout << "Portion     : " << portionSize << endl;
+        cout << fixed;
+        cout.precision(2);
+        cout << "Price       : $" << price << endl;
+        cout << "GCT (15%)   : $" << calculateTax() << endl;
+        cout << "Total       : $" << calculateTotal() << endl;
+        cout << "Stock       : " << stock << endl;
+    }
+
+    string getProductType() {
+        return "FoodItem";
+    }
+
+    string toRecord() {
+        // Format: type|id|name|price|stock|isBeverage|portionSize
+        stringstream ss;
+        ss << "FOOD|" << productId << "|" << name << "|" << price << "|"
+           << stock << "|" << (isBeverage ? 1 : 0) << "|" << portionSize;
+        return ss.str();
+    }
+
+    void fromRecord(string record) {
+        stringstream ss(record);
+        string token;
+        getline(ss, token, '|'); // skip type tag "FOOD"
+        getline(ss, token, '|'); this->productId = stoi(token);
+        getline(ss, this->name, '|');
+        getline(ss, token, '|'); this->price = stod(token);
+        getline(ss, token, '|'); this->stock = stoi(token);
+        getline(ss, token, '|'); this->isBeverage = (stoi(token) == 1);
+        getline(ss, this->portionSize, '|');
+    }
 };
 
-#endif // FOODITEM_H
+#endif

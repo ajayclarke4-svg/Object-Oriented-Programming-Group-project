@@ -12,9 +12,8 @@ using namespace std;
 //  Handles all user input and routes to FootballLeague methods.
 // ============================================================
 class Menu {
-private:
+public:
     FootballLeague& league;
-
     // ---- Safe input helpers ----
     int readInt(string prompt) {
         int value;
@@ -381,7 +380,7 @@ private:
         }
     }
 
-public:
+
     // Constructor
     Menu(FootballLeague& leagueRef) : league(leagueRef) {}
 

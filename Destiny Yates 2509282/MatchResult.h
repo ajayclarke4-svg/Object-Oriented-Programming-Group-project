@@ -4,11 +4,13 @@
 #include <iostream>
 #include <string>
 #include <sstream>
-#include "Exceptions.h"
+#include "../Leah Kusah/Exceptions.h"
 using namespace std;
 
-
+// ============================================================
 //  MatchResult — Records the outcome of a fixture
+//  Determines winner and stores final scores.
+// ============================================================
 class MatchResult {
 private:
     int fixtureId;
@@ -17,7 +19,7 @@ private:
     int homeScore;
     int awayScore;
     bool isRecorded;
-    int winnerTeamId;   
+    int winnerTeamId;   // -1 means draw
 
 public:
     // Default constructor

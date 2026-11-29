@@ -9,14 +9,14 @@
 #include <algorithm>
 #include <iomanip>
 #include "Exceptions.h"
-#include "FootballTeam.h"
-#include "MatchOfficial.h"
-#include "Spectator.h"
+#include "../Adrian Wilson/FootballTeam.h"
+#include "../Destiny Yates 2509282/MatchOfficial.h"
+#include "../Adrian Wilson/Spectator.h"
 #include "LeagueCommissioner.h"
-#include "Stadium.h"
-#include "Fixture.h"
-#include "Ticket.h"
-#include "StadiumShop.h"
+#include "../Destiny Yates 2509282/Stadium.h"
+#include "../Destiny Yates 2509282/Fixture.h"
+#include "../Ajay Clarke 2504343/Ticket.h"
+#include "../Ajay Clarke 2504343/StadiumShop.h"
 using namespace std;
 
 // ============================================================
@@ -857,12 +857,12 @@ public:
                 if (!line.empty()) {
                     if (line.substr(0, 5) == "MERCH") {
                         Merchandise* m = new Merchandise();
-                        m->fromRecord();
+                        m->fromRecord(line);
                         shop.getInventory().push_back(m);
                         if (m->getProductId() >= nextProductId) nextProductId = m->getProductId() + 1;
                     } else if (line.substr(0, 4) == "FOOD") {
                         FoodItem* f = new FoodItem();
-                        f->fromRecord();
+                        f->fromRecord(line);
                         shop.getInventory().push_back(f);
                         if (f->getProductId() >= nextProductId) nextProductId = f->getProductId() + 1;
                     }

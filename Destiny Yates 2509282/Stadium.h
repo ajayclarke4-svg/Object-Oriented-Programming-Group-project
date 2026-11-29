@@ -5,10 +5,13 @@
 #include <string>
 #include <sstream>
 #include <iomanip>
-#include "Exceptions.h"
+#include "../Leah Kusah/Exceptions.h"
 using namespace std;
 
+// ============================================================
 //  Stadium — Represents a match venue
+//  Tracks capacity, ticket sales and field conditions.
+// ============================================================
 class Stadium {
 private:
     int stadiumId;
