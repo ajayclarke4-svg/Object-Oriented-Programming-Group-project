@@ -7,14 +7,14 @@
 #include "../Adrian Wilson/Person.h"
 using namespace std;
 
-// ============================================================
+
 //  MatchOfficial — inherits Person
 //  Represents a referee or linesman who officates matches.
-// ============================================================
+
 class MatchOfficial : public Person {
 private:
-    string officiatingRole;   // e.g. "Referee", "Linesman", "Fourth Official"
-    string rank;              // e.g. "FIFA", "National", "Regional"
+    string officiatingRole;   // "Referee", "Linesman", "Fourth Official"
+    string rank;              // "FIFA", "National", "Regional"
     bool available;
 
 public:
@@ -40,7 +40,7 @@ public:
         this->available = true;
     }
 
-    // ---- Getters ----
+    // Getters 
     string getOfficiatingRole() {
         return officiatingRole;
     }
@@ -51,7 +51,7 @@ public:
         return available;
     }
 
-    // ---- Setters ----
+    // Setters 
     void setOfficiatingRole(string newRole) {
         if (newRole.empty()) {
             throw InvalidDataException("Officiating role cannot be empty.");
@@ -68,7 +68,7 @@ public:
         this->available = isAvail;
     }
 
-    // ---- Override pure virtual methods ----
+    // Override pure virtual methods 
     void displayInformation() {
         cout << "=== Match Official Information ===" << endl;
         cout << "ID               : " << id << endl;

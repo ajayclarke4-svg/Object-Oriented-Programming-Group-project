@@ -9,17 +9,16 @@
 #include "Coach.h"
 using namespace std;
 
-// ============================================================
+
 //  FootballTeam — Aggregates Players and Coaches
 //  Tracks team standings in the league.
-// ============================================================
 class FootballTeam {
 private:
     int teamId;
     string name;
     string parish;
     string registrationNumber;
-    string leagueStatus;    // "Registered", "Suspended", "Unregistered"
+    string leagueStatus;    //"Registered", "Suspended", "Unregistered"
 
     vector<Player> players;
     vector<Coach> coaches;
@@ -76,7 +75,7 @@ public:
         this->goalsAgainst = 0;
     }
 
-    // ---- Getters ----
+    //  Getters
     int getTeamId() {
         return teamId;
     }

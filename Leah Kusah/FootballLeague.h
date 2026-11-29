@@ -732,6 +732,12 @@ public:
 
     void loadAllData() {
         string line;
+        teams.clear();
+        stadiums.clear();
+        fixtures.clear();
+        officials.clear();
+        spectators.clear();
+        tickets.clear();
 
         // Load teams
         ifstream teamFile("Data/teams.txt");

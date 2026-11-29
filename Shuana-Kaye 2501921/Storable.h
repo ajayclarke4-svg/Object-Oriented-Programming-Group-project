@@ -1,8 +1,8 @@
 #ifndef STORABLE_H
 #define STORABLE_H
-
+#include <iostream>
 #include <string>
-// Storable and Person holds base methods that allows you to write to a files 
+using namespace std;
 class Storable {
 public:
     virtual ~Storable() {}

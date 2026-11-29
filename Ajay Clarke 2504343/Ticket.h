@@ -7,11 +7,8 @@
 #include "../Leah Kusah/Exceptions.h"
 using namespace std;
 
-// ============================================================
 //  Ticket — Standalone class (does not inherit Product)
 //  Represents a match-day ticket sold to a Spectator.
-//  GCT (General Consumption Tax) = 15%
-// ============================================================
 class Ticket {
 private:
     int ticketId;
@@ -21,7 +18,7 @@ private:
     bool isSold;
     int spectatorId;
 
-    static const double GCT_RATE;   // 0.15 — defined below
+    static const double GCT_RATE;   // 0.15 
 
 public:
     // Default constructor
@@ -50,7 +47,7 @@ public:
         this->spectatorId = -1;
     }
 
-    // ---- Getters ----
+    // Getters
     int getTicketId() {
         return ticketId;
     }
@@ -70,7 +67,7 @@ public:
         return spectatorId;
     }
 
-    // ---- Setters ----
+    // Setters 
     void setPrice(double newPrice) {
         if (newPrice < 0.0) {
             throw NegativeValueException("Ticket price cannot be negative.");
@@ -78,7 +75,7 @@ public:
         this->price = newPrice;
     }
 
-    // ---- GCT calculations ----
+    // GCT calculations 
     double calculateTax() {
         return price * GCT_RATE;
     }
@@ -86,7 +83,7 @@ public:
         return price + calculateTax();
     }
 
-    // ---- Mark ticket as sold ----
+    // Mark ticket as sold 
     void markAsSold(int specId) {
         if (isSold) {
             throw InvalidDataException("Ticket " + to_string(ticketId) + " is already sold.");
@@ -95,7 +92,7 @@ public:
         this->spectatorId = specId;
     }
 
-    // ---- Display ----
+    // Display 
     void displayTicketDetails() {
         cout << "=== Ticket Details ===" << endl;
         cout << "Ticket ID     : " << ticketId << endl;
@@ -112,7 +109,7 @@ public:
         }
     }
 
-    // ---- File record ----
+    // File record 
     string toRecord() {
         stringstream ss;
         ss << ticketId << "|" << fixtureId << "|" << category << "|"

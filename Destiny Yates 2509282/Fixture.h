@@ -8,18 +8,16 @@
 #include "MatchResult.h"
 using namespace std;
 
-// ============================================================
 //  Fixture — Represents a scheduled match between two teams
 //  Links home team, away team, stadium, officials, and result.
-// ============================================================
 class Fixture {
 private:
     int fixtureId;
     int homeTeamId;
     int awayTeamId;
     int stadiumId;
-    string date;        // format: "YYYY-MM-DD"
-    string time;        // format: "HH:MM"
+    string date;        // "YYYY-MM-DD"
+    string time;        // "HH:MM"
     string status;      // "Scheduled", "Completed", "Cancelled"
     vector<int> assignedOfficialIds;
     MatchResult matchResult;
@@ -60,7 +58,7 @@ public:
         this->ticketsSold = 0;
     }
 
-    // ---- Getters ----
+    // Getters
     int getFixtureId() {
         return fixtureId;
     }
@@ -92,7 +90,7 @@ public:
         return assignedOfficialIds;
     }
 
-    // ---- Setters ----
+    // Setters
     void setDate(string newDate) {
         if (newDate.empty()) {
             throw InvalidDataException("Date cannot be empty.");
@@ -109,12 +107,12 @@ public:
         this->status = newStatus;
     }
 
-    // ---- Check if a team is involved in this fixture ----
+    // Check if a team is involved in this fixture 
     bool involvesTeam(int teamId) {
         return homeTeamId == teamId || awayTeamId == teamId;
     }
 
-    // ---- Assign a match official to this fixture ----
+    // Assign a match official to this fixture
     void assignOfficial(int officialId) {
         // Check for duplicate
         for (int i = 0; i < (int)assignedOfficialIds.size(); i++) {
@@ -125,7 +123,7 @@ public:
         assignedOfficialIds.push_back(officialId);
     }
 
-    // ---- Check if official is already assigned ----
+    // Check if official is already assigned
     bool hasOfficial(int officialId) {
         for (int i = 0; i < (int)assignedOfficialIds.size(); i++) {
             if (assignedOfficialIds[i] == officialId) {
@@ -135,12 +133,12 @@ public:
         return false;
     }
 
-    // ---- Record match result ----
+    // Record match result 
     void recordResult(int homeScore, int awayScore) {
         matchResult.recordResult(fixtureId, homeTeamId, awayTeamId, homeScore, awayScore);
     }
 
-    // ---- Complete the fixture ----
+    // Complete the fixture 
     // Business rule: a result must be recorded before marking complete
     void completeFixture() {
         if (!matchResult.getIsRecorded()) {
@@ -149,12 +147,12 @@ public:
         this->status = "Completed";
     }
 
-    // ---- Add ticket sales ----
+    // Add ticket sales
     void addTicketSales(int qty) {
         this->ticketsSold += qty;
     }
 
-    // ---- Display ----
+    // Display
     void displayInformation(string homeName = "", string awayName = "", string stadiumName = "") {
         cout << "=== Fixture Information ===" << endl;
         cout << "Fixture ID   : " << fixtureId << endl;
@@ -177,7 +175,7 @@ public:
         cout << endl;
     }
 
-    // ---- File record ----
+    // File record 
     string toRecord() {
         stringstream ss;
         ss << fixtureId << "|" << homeTeamId << "|" << awayTeamId << "|"

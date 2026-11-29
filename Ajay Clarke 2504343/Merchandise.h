@@ -7,14 +7,12 @@
 #include "Product.h"
 using namespace std;
 
-// ============================================================
 //  Merchandise — inherits Product
 //  Represents branded merchandise sold in the stadium shop.
-// ============================================================
 class Merchandise : public Product {
 private:
-    string itemType;    // e.g. "Jersey", "Cap", "Scarf", "Mug"
-    string size;        // e.g. "S", "M", "L", "XL", "One Size"
+    string itemType;    // "Jersey", "Cap", "Scarf", "Mug"
+    string size;        // "S", "M", "L", "XL", "One Size"
 
 public:
     // Default constructor
@@ -37,7 +35,7 @@ public:
         this->size = itemSize;
     }
 
-    // ---- Getters ----
+    // Getters 
     string getItemType() {
         return itemType;
     }
@@ -45,7 +43,7 @@ public:
         return size;
     }
 
-    // ---- Setters ----
+    // Setters 
     void setItemType(string newType) {
         if (newType.empty()) {
             throw InvalidDataException("Item type cannot be empty.");
@@ -59,7 +57,7 @@ public:
         this->size = newSize;
     }
 
-    // ---- Override pure virtual methods ----
+    // Override pure virtual methods 
     void describe() {
         cout << "=== Merchandise ===" << endl;
         cout << "ID          : " << productId << endl;
@@ -79,7 +77,7 @@ public:
     }
 
     string toRecord() {
-        // Format: type|id|name|price|stock|itemType|size
+        // type|id|name|price|stock|itemType|size
         stringstream ss;
         ss << "MERCH|" << productId << "|" << name << "|" << price << "|"
            << stock << "|" << itemType << "|" << size;

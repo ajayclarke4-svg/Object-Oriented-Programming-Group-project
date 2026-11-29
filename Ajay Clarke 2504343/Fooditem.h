@@ -7,14 +7,13 @@
 #include "Product.h"
 using namespace std;
 
-// ============================================================
+
 //  FoodItem — inherits Product
 //  Represents food or beverages sold in the stadium shop.
-// ============================================================
 class FoodItem : public Product {
 private:
     bool isBeverage;    // true = drink, false = food
-    string portionSize; // e.g. "Small", "Medium", "Large"
+    string portionSize; // "Small", "Medium", "Large"
 
 public:
     // Default constructor
@@ -34,7 +33,7 @@ public:
         this->portionSize = portion;
     }
 
-    // ---- Getters ----
+    // Getters 
     bool getIsBeverage() {
         return isBeverage;
     }
@@ -42,7 +41,7 @@ public:
         return portionSize;
     }
 
-    // ---- Setters ----
+    // Setters 
     void setIsBeverage(bool newValue) {
         this->isBeverage = newValue;
     }
@@ -53,7 +52,7 @@ public:
         this->portionSize = newPortion;
     }
 
-    // ---- Override pure virtual methods ----
+    // Override pure virtual methods 
     void describe() {
         cout << "=== Food Item ===" << endl;
         cout << "ID          : " << productId << endl;
@@ -73,7 +72,7 @@ public:
     }
 
     string toRecord() {
-        // Format: type|id|name|price|stock|isBeverage|portionSize
+        // type|id|name|price|stock|isBeverage|portionSize
         stringstream ss;
         ss << "FOOD|" << productId << "|" << name << "|" << price << "|"
            << stock << "|" << (isBeverage ? 1 : 0) << "|" << portionSize;

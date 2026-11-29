@@ -7,14 +7,12 @@
 #include "Person.h"
 using namespace std;
 
-// ============================================================
 //  Coach — inherits Person
 //  Represents a team coach in the league.
-// ============================================================
 class Coach : public Person {
 private:
     string qualification;
-    string coachingRole;    // e.g. "Head Coach", "Assistant Coach"
+    string coachingRole;    //"Head Coach", "Assistant Coach"
     int teamId;
 
 public:
@@ -68,7 +66,7 @@ public:
         this->teamId = newTeamId;
     }
 
-    // ---- Override pure virtual methods ----
+    // Override pure virtual methods 
     void displayInformation() {
         cout << "=== Coach Information ===" << endl;
         cout << "ID             : " << id << endl;

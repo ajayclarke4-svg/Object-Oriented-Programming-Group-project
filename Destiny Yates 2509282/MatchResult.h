@@ -7,10 +7,9 @@
 #include "../Leah Kusah/Exceptions.h"
 using namespace std;
 
-// ============================================================
+
 //  MatchResult — Records the outcome of a fixture
 //  Determines winner and stores final scores.
-// ============================================================
 class MatchResult {
 private:
     int fixtureId;
@@ -33,7 +32,7 @@ public:
         this->winnerTeamId = -1;
     }
 
-    // ---- Getters ----
+    // Getters 
     int getFixtureId() {
         return fixtureId;
     }
@@ -56,7 +55,7 @@ public:
         return winnerTeamId;
     }
 
-    // ---- Record the result ----
+    // Record the result 
     // Scores must be >= 0 (business rule)
     void recordResult(int fId, int hId, int aId, int hScore, int aScore) {
         if (hScore < 0) {
@@ -82,7 +81,7 @@ public:
         }
     }
 
-    // ---- Display ----
+    // Display 
     void displayResult(string homeName, string awayName) {
         cout << "=== Match Result ===" << endl;
         if (!isRecorded) {
@@ -99,7 +98,7 @@ public:
         }
     }
 
-    // ---- File record ----
+    // File record 
     string toRecord() {
         stringstream ss;
         ss << fixtureId << "|" << homeTeamId << "|" << awayTeamId << "|"

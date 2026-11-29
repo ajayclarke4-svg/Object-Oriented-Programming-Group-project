@@ -43,7 +43,7 @@ public:
 
     virtual ~Product() {}
 
-    // ---- Getters ----
+    // Getters 
     int getProductId() {
         return productId;
     }
@@ -57,7 +57,7 @@ public:
         return stock;
     }
 
-    // ---- Setters ----
+    // Setters 
     void setName(string newName) {
         if (newName.empty()) {
             throw InvalidDataException("Product name cannot be empty.");
@@ -77,7 +77,7 @@ public:
         this->stock = newStock;
     }
 
-    // ---- GCT calculations ----
+    // GCT calculations 
     double calculateTax() {
         return price * GCT_RATE;
     }
@@ -85,7 +85,7 @@ public:
         return price + calculateTax();
     }
 
-    // ---- Stock operations ----
+    // Stock operations 
     void reduceStock(int qty) {
         if (qty <= 0) {
             throw InvalidDataException("Quantity must be greater than zero.");
@@ -102,7 +102,7 @@ public:
         this->stock += qty;
     }
 
-    // ---- Pure virtual methods ----
+    // Pure virtual methods 
     // Every product type must implement these
     virtual void describe() = 0;
     virtual string getProductType() = 0;

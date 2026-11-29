@@ -8,10 +8,9 @@
 #include "../Leah Kusah/Exceptions.h"
 using namespace std;
 
-// ============================================================
+
 //  Stadium — Represents a match venue
 //  Tracks capacity, ticket sales and field conditions.
-// ============================================================
 class Stadium {
 private:
     int stadiumId;
@@ -55,7 +54,7 @@ public:
         this->ticketsSold = 0;
     }
 
-    // ---- Getters ----
+    // Getters 
     int getStadiumId() {
         return stadiumId;
     }
@@ -81,7 +80,7 @@ public:
         return capacity - ticketsSold;
     }
 
-    // ---- Setters ----
+    // Setters 
     void setName(string newName) {
         if (newName.empty()) {
             throw InvalidDataException("Stadium name cannot be empty.");
@@ -110,7 +109,7 @@ public:
         this->ticketsSold = sold;
     }
 
-    // ---- Business rule: ticket sales cannot exceed capacity ----
+    // Business rule: ticket sales cannot exceed capacity 
     void sellTickets(int qty) {
         if (qty <= 0) {
             throw InvalidDataException("Quantity of tickets must be greater than zero.");
@@ -123,12 +122,12 @@ public:
         this->ticketsSold += qty;
     }
 
-    // ---- Reset ticket sales for a new fixture ----
+    // Reset ticket sales for a new fixture 
     void resetTicketSales() {
         this->ticketsSold = 0;
     }
 
-    // ---- Display ----
+    // Display 
     void displayInformation() {
         cout << "=== Stadium Information ===" << endl;
         cout << "ID               : " << stadiumId << endl;
@@ -142,7 +141,7 @@ public:
         cout << "Seats Remaining  : " << getSeatsRemaining() << endl;
     }
 
-    // ---- File record ----
+    // File record 
     string toRecord() {
         stringstream ss;
         ss << stadiumId << "|" << name << "|" << location << "|"

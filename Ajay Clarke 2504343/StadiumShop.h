@@ -10,10 +10,9 @@
 #include "FoodItem.h"
 using namespace std;
 
-// ============================================================
-//  StadiumShop — Manages shop inventory and sales
+
+//  StadiumShop Manages shop inventory and sales
 //  Handles Merchandise and FoodItem products with GCT billing.
-// ============================================================
 class StadiumShop {
 private:
     vector<Product*> inventory;
@@ -29,7 +28,7 @@ public:
         this->totalItemsSold = 0;
     }
 
-    // Destructor — free all dynamically allocated products
+    // Destructor 
     ~StadiumShop() {
         for (int i = 0; i < (int)inventory.size(); i++) {
             delete inventory[i];
@@ -37,7 +36,7 @@ public:
         inventory.clear();
     }
 
-    // ---- Getters ----
+    //Getters
     double getTotalRevenue() {
         return totalRevenue;
     }
@@ -51,7 +50,7 @@ public:
         return inventory;
     }
 
-    // ---- Add a product to the shop ----
+    // Add a product to the shop 
     void addProduct(Product* p) {
         // Check for duplicate product ID
         for (int i = 0; i < (int)inventory.size(); i++) {
@@ -62,7 +61,7 @@ public:
         inventory.push_back(p);
     }
 
-    // ---- Find a product by ID ----
+    //Find a product by ID 
     Product* findProduct(int productId) {
         for (int i = 0; i < (int)inventory.size(); i++) {
             if (inventory[i]->getProductId() == productId) {
@@ -72,7 +71,7 @@ public:
         return nullptr;
     }
 
-    // ---- Process a sale ----
+    //  Process a sale 
     // Returns a formatted receipt string
     // Throws: ProductNotFoundException, InsufficientStockException, InsufficientPaymentException
     string completeSale(int productId, int qty, double payment,
@@ -117,7 +116,7 @@ public:
         return receipt.str();
     }
 
-    // ---- Restock a product ----
+    // Restock a product 
     void restock(int productId, int qty) {
         Product* p = findProduct(productId);
         if (p == nullptr) {
@@ -127,7 +126,7 @@ public:
         cout << "Restocked '" << p->getName() << "' by " << qty << " units. New stock: " << p->getStock() << endl;
     }
 
-    // ---- Display all products ----
+    // Display all products 
     void displayInventory() {
         cout << "======= Stadium Shop Inventory =======" << endl;
         if (inventory.empty()) {
@@ -140,7 +139,7 @@ public:
         }
     }
 
-    // ---- Financial summary ----
+    // Financial summary 
     void displayFinancialSummary() {
         cout << "======= Shop Financial Summary =======" << endl;
         cout << fixed << setprecision(2);

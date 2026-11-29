@@ -1,7 +1,7 @@
 #include "FileManager.h"
-#include "Exceptions.h"
 #include <fstream>
 #include <sstream>
+#include <stdexcept>
 
 using namespace std;
 
@@ -11,7 +11,7 @@ FileManager::FileManager(const string& dataFolder) {
 
 string FileManager::getPath(const string& fileName) const {
     if (fileName.empty()) {
-        throw FileException("File name cannot be empty");
+        throw std::runtime_error("File name cannot be empty");
     }
     if (folder.empty()) {
         return fileName;
@@ -28,18 +28,18 @@ void FileManager::saveRecords(const string& fileName, const vector<string>& reco
     string path = getPath(fileName);
     ofstream file(path.c_str());
     if (!file) {
-        throw FileException("Could not open " + path + " for saving. Check that the directory exists.");
+        throw std::runtime_error("Could not open " + path + " for saving. Check that the directory exists.");
     }
 
     for (size_t i = 0; i < records.size(); i++) {
         if (records[i].find('\n') != string::npos) {
-            throw FileException("A record in " + fileName + " contains a forbidden line break");
+            throw std::runtime_error("A record in " + fileName + " contains a forbidden line break");
         }
         file << records[i] << "\n";
     }
 
     if (!file) {
-        throw FileException("Error while writing to " + path);
+        throw std::runtime_error("Error while writing to " + path);
     }
 }
 
@@ -67,7 +67,7 @@ string FileManager::joinFields(const vector<string>& fields) {
     string record;
     for (size_t i = 0; i < fields.size(); i++) {
         if (fields[i].find('|') != string::npos) {
-            throw FileException("The value '" + fields[i] + "' cannot contain the | delimiter character");
+            throw std::runtime_error("The value '" + fields[i] + "' cannot contain the | delimiter character");
         }
         if (i > 0) {
             record += "|";
@@ -108,7 +108,7 @@ int FileManager::toInt(const string& text) {
     int value;
     char extra;
     if (!(ss >> value) || (ss >> extra)) {
-        throw FileException("'" + text + "' is not a valid whole number");
+        throw std::runtime_error("'" + text + "' is not a valid whole number");
     }
     return value;
 }
@@ -118,7 +118,7 @@ double FileManager::toDouble(const string& text) {
     double value;
     char extra;
     if (!(ss >> value) || (ss >> extra)) {
-        throw FileException("'" + text + "' is not a valid numeric value");
+        throw std::runtime_error("'" + text + "' is not a valid numeric value");
     }
     return value;
 }
