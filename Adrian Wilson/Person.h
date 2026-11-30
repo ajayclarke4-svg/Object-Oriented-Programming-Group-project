@@ -29,6 +29,15 @@ public:
 
     // Parameterised constructor
     Person(int personId, string personName, int personAge, string personGender) {
+        if (personName.empty()) {
+            throw InvalidDataException("Person name cannot be empty.");
+        }
+        if (personAge < 0 || personAge > 120) {
+            throw InvalidDataException("Person age must be between 0 and 120.");
+        }
+        if (personGender.empty()) {
+            throw InvalidDataException("Person gender cannot be empty.");
+        }
         this->id = personId;
         this->name = personName;
         this->age = personAge;

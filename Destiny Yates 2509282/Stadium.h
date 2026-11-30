@@ -42,6 +42,13 @@ public:
         if (stadiumCapacity <= 0) {
             throw InvalidDataException("Stadium capacity must be greater than zero.");
         }
+        if (stadiumLocation.empty()) {
+            throw InvalidDataException("Stadium location cannot be empty.");
+        }
+        if (condition != "Excellent" && condition != "Good" &&
+            condition != "Fair" && condition != "Poor") {
+            throw InvalidDataException("Field condition must be Excellent, Good, Fair, or Poor.");
+        }
         if (price < 0.0) {
             throw NegativeValueException("Ticket price cannot be negative.");
         }
@@ -97,6 +104,10 @@ public:
         this->capacity = newCapacity;
     }
     void setFieldCondition(string newCondition) {
+        if (newCondition != "Excellent" && newCondition != "Good" &&
+            newCondition != "Fair" && newCondition != "Poor") {
+            throw InvalidDataException("Field condition must be Excellent, Good, Fair, or Poor.");
+        }
         this->fieldCondition = newCondition;
     }
     void setTicketPrice(double newPrice) {
@@ -133,12 +144,11 @@ public:
         cout << "ID               : " << stadiumId << endl;
         cout << "Name             : " << name << endl;
         cout << "Location         : " << location << endl;
-        cout << "Capacity         : " << capacity << endl;
+        cout << "Capacity Per Match: " << capacity << endl;
         cout << "Field Condition  : " << fieldCondition << endl;
         cout << fixed << setprecision(2);
         cout << "Ticket Price     : $" << ticketPrice << endl;
-        cout << "Tickets Sold     : " << ticketsSold << endl;
-        cout << "Seats Remaining  : " << getSeatsRemaining() << endl;
+        cout << "Tickets Sold     : " << ticketsSold << " across all fixtures" << endl;
     }
 
     // File record 

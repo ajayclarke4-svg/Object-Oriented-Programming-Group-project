@@ -41,6 +41,12 @@ public:
         if (playerJersey < 1 || playerJersey > 99) {
             throw InvalidDataException("Jersey number must be between 1 and 99.");
         }
+        if (playerPosition.empty()) {
+            throw InvalidDataException("Player position cannot be empty.");
+        }
+        if (playerStatus != "Active" && playerStatus != "Suspended") {
+            throw InvalidDataException("Playing status must be Active or Suspended.");
+        }
         this->position = playerPosition;
         this->jerseyNumber = playerJersey;
         this->goals = 0;

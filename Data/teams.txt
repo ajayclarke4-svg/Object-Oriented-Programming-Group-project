@@ -1,3 +1,7 @@
-2|asad|adad|reg123|Suspended|0|0|0|0|0|0|0
-3|Watford FC|Kingston|REG001|Registered|1|1|0|1|0|0|0
-5|Withvill|Kingston|Reg02|Registered|1|1|0|1|0|0|0
+2|asad|adad|reg123|Suspended|0|0|0|0|0|0|0|18
+3|Watford FC|Kingston|REG001|Registered|0|0|0|0|0|0|0|18
+5|Withvill|Kingston|Reg02|Registered|0|0|0|0|0|0|0|18
+6|Harbour United|St Andrew|REG-006|Registered|0|0|0|0|0|0|0|20
+7|Portmore Lions|St Catherine|REG-007|Registered|0|0|0|0|0|0|0|18
+8|Montego Stars|St James|REG-008|Registered|0|0|0|0|0|0|0|18
+9|Manchester Rangers|Manchester|REG-009|Registered|0|0|0|0|0|0|0|16

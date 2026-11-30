@@ -1,3 +1,7 @@
 1|john|67|male|1|11.5
 2|yu|17|female|0|0
 3|destiny|20|female|1|11.5
+4|Andrew Johnson|29|Male|1|172.5
+5|Maya Williams|24|Female|1|172.5
+6|Christopher Brown|33|Male|1|11.5
+7|Kimberly Thomas|27|Female|1|2300

@@ -69,13 +69,22 @@ public:
     void teamMenu() {
         bool back = false;
         while (!back) {
-            cout << "\n--- Team Management ---" << endl;
+            cout << endl;
+            cout << "--- Team Management ---" << endl;
             cout << "1. Register Team" << endl;
             cout << "2. Display All Teams" << endl;
             cout << "3. Update Team Status" << endl;
             cout << "4. Add Player to Team" << endl;
             cout << "5. Add Coach to Team" << endl;
             cout << "6. Display Team Players" << endl;
+            cout << "7. Search for Team" << endl;
+            cout << "8. Update Team Details" << endl;
+            cout << "9. Update Player" << endl;
+            cout << "10. Remove Player" << endl;
+            cout << "11. Update Coach" << endl;
+            cout << "12. Remove Coach" << endl;
+            cout << "13. Display Team Coaches" << endl;
+            cout << "14. Approve Team Registration" << endl;
             cout << "0. Back" << endl;
             int choice = readInt("Enter choice: ");
             cout << endl;
@@ -85,16 +94,17 @@ public:
                     string name = readString("Team Name: ");
                     string parish = readString("Parish: ");
                     string regNum = readString("Registration Number: ");
-                    cout << "Status (Registered/Suspended/Unregistered): ";
+                    int teamSize = readInt("Team Size: ");
+                    cout << "Initial Status (Suspended/Unregistered; commissioner approval required for Registered): ";
                     string status = readString("");
-                    league.registerTeam(name, parish, regNum, status);
+                    league.registerTeam(name, parish, regNum, teamSize, status);
 
                 } else if (choice == 2) {
                     league.displayAllTeams();
 
                 } else if (choice == 3) {
                     int tid = readInt("Team ID: ");
-                    cout << "New Status (Registered/Suspended/Unregistered): ";
+                    cout << "New Status (Suspended/Unregistered; commissioner approval required for Registered): ";
                     string status = readString("");
                     league.updateTeamStatus(tid, status);
 
@@ -105,8 +115,9 @@ public:
                     string gender = readString("Gender (Male/Female): ");
                     string pos = readString("Position: ");
                     int jersey = readInt("Jersey Number (1-99): ");
+                    int goals = readInt("Goals: ");
                     string status = readString("Status (Active/Suspended): ");
-                    league.addPlayerToTeam(tid, name, age, gender, pos, jersey, status);
+                    league.addPlayerToTeam(tid, name, age, gender, pos, jersey, goals, status);
 
                 } else if (choice == 5) {
                     int tid = readInt("Team ID: ");
@@ -118,7 +129,61 @@ public:
                     league.addCoachToTeam(tid, name, age, gender, qual, role);
 
                 } else if (choice == 6) {
-                    league.displayAllTeams();
+                    int tid = readInt("Team ID: ");
+                    league.displayTeamPlayers(tid);
+
+                } else if (choice == 7) {
+                    string searchText = readString("Team Name or Registration Number: ");
+                    league.searchTeam(searchText);
+
+                } else if (choice == 8) {
+                    int tid = readInt("Team ID: ");
+                    string name = readString("New Team Name: ");
+                    string parish = readString("New Parish: ");
+                    string regNum = readString("New Registration Number: ");
+                    int teamSize = readInt("New Team Size: ");
+                    string status = readString("New Status (Suspended/Unregistered): ");
+                    league.updateTeam(tid, name, parish, regNum, teamSize, status);
+
+                } else if (choice == 9) {
+                    int tid = readInt("Team ID: ");
+                    int pid = readInt("Player ID: ");
+                    string name = readString("New Player Name: ");
+                    int age = readInt("New Age: ");
+                    string gender = readString("New Gender: ");
+                    string pos = readString("New Position: ");
+                    int jersey = readInt("New Jersey Number (1-99): ");
+                    int goals = readInt("New Goals: ");
+                    string status = readString("New Status (Active/Suspended): ");
+                    league.updatePlayerInTeam(tid, pid, name, age, gender, pos, jersey, goals, status);
+
+                } else if (choice == 10) {
+                    int tid = readInt("Team ID: ");
+                    int pid = readInt("Player ID: ");
+                    league.removePlayerFromTeam(tid, pid);
+
+                } else if (choice == 11) {
+                    int tid = readInt("Team ID: ");
+                    int cid = readInt("Coach ID: ");
+                    string name = readString("New Coach Name: ");
+                    int age = readInt("New Age: ");
+                    string gender = readString("New Gender: ");
+                    string qual = readString("New Qualification: ");
+                    string role = readString("New Role: ");
+                    league.updateCoachInTeam(tid, cid, name, age, gender, qual, role);
+
+                } else if (choice == 12) {
+                    int tid = readInt("Team ID: ");
+                    int cid = readInt("Coach ID: ");
+                    league.removeCoachFromTeam(tid, cid);
+
+                } else if (choice == 13) {
+                    int tid = readInt("Team ID: ");
+                    league.displayTeamCoaches(tid);
+
+                } else if (choice == 14) {
+                    int tid = readInt("Team ID to approve: ");
+                    league.approveTeamRegistration(tid);
 
                 } else if (choice == 0) {
                     back = true;
@@ -134,9 +199,11 @@ public:
     void stadiumMenu() {
         bool back = false;
         while (!back) {
-            cout << "\n--- Stadium Management ---" << endl;
+            cout << endl;
+            cout << "--- Stadium Management ---" << endl;
             cout << "1. Add Stadium" << endl;
-            cout << "2. Display All Stadiums" << endl;
+            cout << "2. Update Stadium" << endl;
+            cout << "3. Display All Stadiums" << endl;
             cout << "0. Back" << endl;
             int choice = readInt("Enter choice: ");
             cout << endl;
@@ -151,6 +218,15 @@ public:
                     league.addStadium(name, location, capacity, condition, price);
 
                 } else if (choice == 2) {
+                    int sid = readInt("Stadium ID: ");
+                    string name = readString("New Stadium Name: ");
+                    string location = readString("New Location: ");
+                    int capacity = readInt("New Capacity: ");
+                    string condition = readString("New Field Condition (Excellent/Good/Fair/Poor): ");
+                    double price = readDouble("New Ticket Price: $");
+                    league.updateStadium(sid, name, location, capacity, condition, price);
+
+                } else if (choice == 3) {
                     league.displayAllStadiums();
 
                 } else if (choice == 0) {
@@ -167,7 +243,8 @@ public:
     void officialMenu() {
         bool back = false;
         while (!back) {
-            cout << "\n--- Match Officials ---" << endl;
+            cout << endl;
+            cout << "--- Match Officials ---" << endl;
             cout << "1. Register Official" << endl;
             cout << "2. Display All Officials" << endl;
             cout << "0. Back" << endl;
@@ -181,7 +258,11 @@ public:
                     string gender = readString("Gender: ");
                     string role = readString("Role (Referee/Linesman/Fourth Official): ");
                     string rank = readString("Rank (FIFA/National/Regional): ");
-                    league.registerOfficial(name, age, gender, role, rank);
+                    int availability = readInt("Availability (1=Available, 0=Unavailable): ");
+                    if (availability != 0 && availability != 1) {
+                        throw InvalidDataException("Availability must be 1 (available) or 0 (unavailable).");
+                    }
+                    league.registerOfficial(name, age, gender, role, rank, availability == 1);
 
                 } else if (choice == 2) {
                     league.displayAllOfficials();
@@ -200,7 +281,8 @@ public:
     void fixtureMenu() {
         bool back = false;
         while (!back) {
-            cout << "\n--- Fixture Management ---" << endl;
+            cout << endl;
+            cout << "--- Fixture Management ---" << endl;
             cout << "1. Schedule Fixture" << endl;
             cout << "2. Display All Fixtures" << endl;
             cout << "3. Assign Official to Fixture" << endl;
@@ -251,7 +333,8 @@ public:
     void ticketMenu() {
         bool back = false;
         while (!back) {
-            cout << "\n--- Ticket Sales ---" << endl;
+            cout << endl;
+            cout << "--- Ticket Sales ---" << endl;
             cout << "1. Register Spectator" << endl;
             cout << "2. Sell Ticket" << endl;
             cout << "3. Display All Spectators" << endl;
@@ -291,13 +374,15 @@ public:
     void shopMenu() {
         bool back = false;
         while (!back) {
-            cout << "\n--- Stadium Shop ---" << endl;
+            cout << endl;
+            cout << "--- Stadium Shop ---" << endl;
             cout << "1. Add Merchandise" << endl;
             cout << "2. Add Food Item" << endl;
             cout << "3. Buy Product" << endl;
             cout << "4. Restock Product" << endl;
             cout << "5. Display Inventory" << endl;
             cout << "6. Financial Summary" << endl;
+            cout << "7. Search Product" << endl;
             cout << "0. Back" << endl;
             int choice = readInt("Enter choice: ");
             cout << endl;
@@ -337,6 +422,10 @@ public:
                 } else if (choice == 6) {
                     league.getShop().displayFinancialSummary();
 
+                } else if (choice == 7) {
+                    string searchText = readString("Product ID or Name: ");
+                    league.searchShopProduct(searchText);
+
                 } else if (choice == 0) {
                     back = true;
                 } else {
@@ -351,11 +440,16 @@ public:
     void reportsMenu() {
         bool back = false;
         while (!back) {
-            cout << "\n--- Reports ---" << endl;
+            cout << endl;
+            cout << "--- Reports ---" << endl;
             cout << "1. League Table (Standings)" << endl;
             cout << "2. Top Scorers" << endl;
             cout << "3. Fixture Report" << endl;
             cout << "4. Commissioner Info" << endl;
+            cout << "5. Appoint Commissioner" << endl;
+            cout << "6. Ticket Sales Report" << endl;
+            cout << "7. Shop Stock Report" << endl;
+            cout << "8. Update League Table" << endl;
             cout << "0. Back" << endl;
             int choice = readInt("Enter choice: ");
             cout << endl;
@@ -369,6 +463,21 @@ public:
                     league.displayFixtureReport();
                 } else if (choice == 4) {
                     league.displayCommissioner();
+                } else if (choice == 5) {
+                    string name = readString("Commissioner Name: ");
+                    int age = readInt("Age: ");
+                    string gender = readString("Gender: ");
+                    string location = readString("Office Location: ");
+                    string badge = readString("Badge Number: ");
+                    int years = readInt("Years in Service: ");
+                    league.setCommissioner(name, age, gender, location, badge, years);
+                } else if (choice == 6) {
+                    league.displayTicketSalesReport();
+                } else if (choice == 7) {
+                    league.displayShopStockReport();
+                } else if (choice == 8) {
+                    league.refreshLeagueTable();
+                    league.displayLeagueTable();
                 } else if (choice == 0) {
                     back = true;
                 } else {
@@ -393,6 +502,7 @@ public:
 
         bool running = true;
         while (running) {
+            cout << endl;
             cout << "\n========= MAIN MENU =========" << endl;
             cout << "1. Team Management" << endl;
             cout << "2. Stadium Management" << endl;

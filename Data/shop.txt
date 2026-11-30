@@ -1,2 +1,7 @@
-MERCH|1|Shirt|100|100|Jersey|One Size)
+MERCH|1|Shirt|100|100|Jersey|One Size
 FOOD|2|Hot Dogs|50|96|0|Large
+MERCH|3|Team Cap|1200|40|Cap|One Size
+MERCH|4|Football Scarf|800|35|Scarf|One Size
+FOOD|5|Chicken Patty|350|50|0|Medium
+FOOD|6|Bottle Water|180|80|1|Small
+SUMMARY|0|0|0

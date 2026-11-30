@@ -1,1 +1,5 @@
 1|Tom|16|Male|Def|17|0|Active|3
+2|Andre Campbell|22|Male|Forward|9|3|Active|6
+3|Lisa Thompson|19|Female|Midfielder|7|1|Active|7
+4|Marcus Reid|24|Male|Defender|4|0|Active|8
+5|Nadia Brown|21|Female|Goalkeeper|1|0|Active|9

@@ -1,2 +1,6 @@
-1|KG Stadium|Kingston|100|Excellent|150|0
-2|7G|Kingston|2|Good|10|2
+1|KG Stadium|Kingston|100|Excellent|150|2
+2|7G|Kingston|100|Good|10|3
+3|Sabina Park Arena|Kingston|25000|Excellent|2000|1
+4|National Stadium|St Andrew|35000|Good|2500|0
+5|Montego Bay Stadium|St James|18000|Fair|1800|0
+6|Mandeville Sports Ground|Manchester|12000|Excellent|1200|0

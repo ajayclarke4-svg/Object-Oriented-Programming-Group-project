@@ -1,2 +1,6 @@
 1|2|Bleachers|10|1|1
 2|2|Bleachers|10|1|3
+3|1|Grandstand|150|1|4
+4|1|VIP|150|1|5
+5|2|Bleachers|10|1|6
+6|3|Grandstand|2000|1|7

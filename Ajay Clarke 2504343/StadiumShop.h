@@ -46,6 +46,14 @@ public:
     int getTotalItemsSold() {
         return totalItemsSold;
     }
+    void setFinancialSummary(double revenue, double taxCollected, int itemsSold) {
+        if (revenue < 0.0 || taxCollected < 0.0 || itemsSold < 0) {
+            throw NegativeValueException("Shop financial totals cannot be negative.");
+        }
+        totalRevenue = revenue;
+        totalTaxCollected = taxCollected;
+        totalItemsSold = itemsSold;
+    }
     vector<Product*>& getInventory() {
         return inventory;
     }

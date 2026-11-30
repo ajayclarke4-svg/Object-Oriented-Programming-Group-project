@@ -19,6 +19,7 @@ private:
     string parish;
     string registrationNumber;
     string leagueStatus;    //"Registered", "Suspended", "Unregistered"
+    int teamSize;
 
     vector<Player> players;
     vector<Coach> coaches;
@@ -40,6 +41,7 @@ public:
         this->parish = "?";
         this->registrationNumber = "?";
         this->leagueStatus = "Unregistered";
+        this->teamSize = 0;
         this->points = 0;
         this->matchesPlayed = 0;
         this->wins = 0;
@@ -51,12 +53,18 @@ public:
 
     // Parameterised constructor
     FootballTeam(int id, string teamName, string teamParish,
-                 string regNumber, string status) {
+                 string regNumber, int declaredTeamSize, string status) {
         if (teamName.empty()) {
             throw InvalidDataException("Team name cannot be empty.");
         }
+        if (teamParish.empty()) {
+            throw InvalidDataException("Team parish cannot be empty.");
+        }
         if (regNumber.empty()) {
             throw InvalidDataException("Registration number cannot be empty.");
+        }
+        if (declaredTeamSize < 0) {
+            throw NegativeValueException("Team size cannot be negative.");
         }
         if (status != "Registered" && status != "Suspended" && status != "Unregistered") {
             throw InvalidDataException("League status must be Registered, Suspended, or Unregistered.");
@@ -66,6 +74,7 @@ public:
         this->parish = teamParish;
         this->registrationNumber = regNumber;
         this->leagueStatus = status;
+        this->teamSize = declaredTeamSize;
         this->points = 0;
         this->matchesPlayed = 0;
         this->wins = 0;
@@ -74,6 +83,10 @@ public:
         this->goalsFor = 0;
         this->goalsAgainst = 0;
     }
+
+    FootballTeam(int id, string teamName, string teamParish,
+                 string regNumber, string status)
+        : FootballTeam(id, teamName, teamParish, regNumber, 0, status) {}
 
     //  Getters
     int getTeamId() {
@@ -90,6 +103,9 @@ public:
     }
     string getLeagueStatus() {
         return leagueStatus;
+    }
+    int getTeamSize() {
+        return teamSize;
     }
     int getPoints() {
         return points;
@@ -130,7 +146,22 @@ public:
         this->name = newName;
     }
     void setParish(string newParish) {
+        if (newParish.empty()) {
+            throw InvalidDataException("Team parish cannot be empty.");
+        }
         this->parish = newParish;
+    }
+    void setRegistrationNumber(string newRegNumber) {
+        if (newRegNumber.empty()) {
+            throw InvalidDataException("Registration number cannot be empty.");
+        }
+        this->registrationNumber = newRegNumber;
+    }
+    void setTeamSize(int newTeamSize) {
+        if (newTeamSize < 0) {
+            throw NegativeValueException("Team size cannot be negative.");
+        }
+        this->teamSize = newTeamSize;
     }
     void setLeagueStatus(string newStatus) {
         if (newStatus != "Registered" && newStatus != "Suspended" && newStatus != "Unregistered") {
@@ -197,6 +228,7 @@ public:
         if (scored < 0) {
             throw NegativeValueException("Goals scored cannot be negative.");
         }
+
         if (conceded < 0) {
             throw NegativeValueException("Goals conceded cannot be negative.");
         }
@@ -215,6 +247,16 @@ public:
         }
     }
 
+    void resetStandings() {
+        points = 0;
+        matchesPlayed = 0;
+        wins = 0;
+        draws = 0;
+        losses = 0;
+        goalsFor = 0;
+        goalsAgainst = 0;
+    }
+
     // ---- Display ----
     void displayTeamInfo() {
         cout << "=== Team Information ===" << endl;
@@ -223,6 +265,7 @@ public:
         cout << "Parish              : " << parish << endl;
         cout << "Registration No.    : " << registrationNumber << endl;
         cout << "League Status       : " << leagueStatus << endl;
+        cout << "Team Size           : " << teamSize << endl;
         cout << "Players Registered  : " << players.size() << endl;
         cout << "Coaches Registered  : " << coaches.size() << endl;
     }
@@ -270,7 +313,8 @@ public:
         ss << teamId << "|" << name << "|" << parish << "|"
            << registrationNumber << "|" << leagueStatus << "|"
            << points << "|" << matchesPlayed << "|" << wins << "|"
-           << draws << "|" << losses << "|" << goalsFor << "|" << goalsAgainst;
+           << draws << "|" << losses << "|" << goalsFor << "|" << goalsAgainst
+           << "|" << teamSize;
         return ss.str();
     }
 
@@ -289,6 +333,11 @@ public:
         getline(ss, token, '|'); this->losses = stoi(token);
         getline(ss, token, '|'); this->goalsFor = stoi(token);
         getline(ss, token, '|'); this->goalsAgainst = stoi(token);
+        if (getline(ss, token, '|')) {
+            this->teamSize = stoi(token);
+        } else {
+            this->teamSize = 0;
+        }
     }
 };
 
