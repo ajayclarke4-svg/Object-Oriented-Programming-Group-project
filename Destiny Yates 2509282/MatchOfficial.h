@@ -7,6 +7,8 @@
 #include "../Adrian Wilson/Person.h"
 using namespace std;
 
+//Name: Destiny Yates
+//ID: 2509282
 
 //  MatchOfficial — inherits Person
 //  Represents a referee or linesman who officates matches.

@@ -8,6 +8,8 @@
 #include "../Leah Kusah/Exceptions.h"
 using namespace std;
 
+//Name: Destiny Yates
+//ID: 2509282
 
 //  Stadium — Represents a match venue
 //  Tracks capacity, ticket sales and field conditions.

@@ -7,6 +7,9 @@
 #include "../Leah Kusah/Exceptions.h"
 using namespace std;
 
+//Name: Destiny Yates
+//ID: 2509282
+
 
 //  MatchResult — Records the outcome of a fixture
 //  Determines winner and stores final scores.
