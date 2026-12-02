@@ -6,6 +6,8 @@
 #include "../Leah Kusah/Exceptions.h"
 using namespace std;
 
+//Written by Ajay Clarke 2504343
+
 //  Product — Abstract base class for shop items
 //  Merchandise and FoodItem will inherit from it.
 //  GCT (General Consumption Tax) = 15%

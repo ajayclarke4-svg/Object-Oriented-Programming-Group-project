@@ -7,6 +7,8 @@
 #include "../Leah Kusah/Exceptions.h"
 using namespace std;
 
+//Written by Ajay Clarke 2504343
+
 //  Ticket — Standalone class (does not inherit Product)
 //  Represents a match-day ticket sold to a Spectator.
 class Ticket {

@@ -10,6 +10,7 @@
 #include "FoodItem.h"
 using namespace std;
 
+//Written by Ajay Clarke 2504343
 
 //  StadiumShop Manages shop inventory and sales
 //  Handles Merchandise and FoodItem products with GCT billing.

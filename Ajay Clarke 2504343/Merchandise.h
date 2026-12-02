@@ -7,6 +7,8 @@
 #include "Product.h"
 using namespace std;
 
+//Written by Ajay Clarke 2504343
+
 //  Merchandise — inherits Product
 //  Represents branded merchandise sold in the stadium shop.
 class Merchandise : public Product {

@@ -7,6 +7,7 @@
 #include "Product.h"
 using namespace std;
 
+//Written by Ajay Clarke 2504343
 
 //  FoodItem — inherits Product
 //  Represents food or beverages sold in the stadium shop.
