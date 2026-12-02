@@ -5,6 +5,8 @@
 
 using namespace std;
 
+//By Shuana-Kaye Perrien 2501921
+
 FileManager::FileManager(const string& dataFolder) {
     folder = dataFolder;
 }

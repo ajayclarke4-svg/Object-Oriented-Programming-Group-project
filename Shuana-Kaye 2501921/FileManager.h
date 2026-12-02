@@ -5,6 +5,8 @@
 #include <vector>
 #include "Exceptions.h"
 
+//By Shuana-Kaye Perrien 2501921
+
 class FileManager {
 private:
     std::string folder;
